@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Panel de Empleado')}"></head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container my-5">
+    <h1 class="h3 fw-bold mb-4">Gestión Operativa del Museo (Empleado)</h1>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h2 class="h5 fw-bold">Catálogo de Exposiciones</h2>
+                <p class="display-6 fw-bold text-dark my-2" th:text="${totalExposiciones}">0</p>
+                <p class="text-muted small">Exposiciones activas o programadas en el sistema.</p>
+                <a th:href="@{/empleado/exposiciones}" class="btn btn-dark mt-auto align-self-start">Administrar Exposiciones</a>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h2 class="h5 fw-bold">Histórico Global de Ventas</h2>
+                <p class="display-6 fw-bold text-dark my-2" th:text="${totalCompras}">0</p>
+                <p class="text-muted small">Transacciones de entradas realizadas por los clientes.</p>
+                <a th:href="@{/empleado/compras}" class="btn btn-warning fw-semibold mt-auto align-self-start">Consultar por Fechas</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

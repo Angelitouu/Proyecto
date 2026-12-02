@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/componentes :: alertas}"></div>
+
+<header class="bg-dark text-white py-5 border-bottom border-warning">
+    <div class="container py-3">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="badge bg-warning text-dark mb-2">París • Patrimonio Universal</span>
+                <h1 class="display-5 fw-bold">Explora las Obras Maestras del Museo del Louvre</h1>
+                <p class="lead text-light opacity-75">
+                    Reserva tus entradas en línea para las colecciones permanentes y exhibiciones especiales de pintura, escultura y antigüedades.
+                </p>
+                <div class="d-flex gap-2 mt-4">
+                    <a th:href="@{/exposiciones}" class="btn btn-warning btn-lg fw-semibold">Ver Exposiciones</a>
+                    <a sec:authorize="!isAuthenticated()" th:href="@{/registro}" class="btn btn-outline-light btn-lg">Crear Cuenta</a>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center">
+                <img th:src="@{/images/louvre.webp}" alt="Pirámide del Museo del Louvre" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container my-5">
+    <h2 class="h3 fw-bold mb-4">Exposiciones Disponibles</h2>
+    <div class="row g-4">
+        <div class="col-md-4" th:each="exp : ${exposiciones}">
+            <div class="card h-100 shadow-sm border-0">
+                <img th:src="@{'/images/' + ${exp.imagen} + '.webp'}" class="card-img-top" th:alt="${exp.nombre}" style="height: 220px; object-fit: cover;">
+                <div class="card-body d-flex flex-column">
+                    <span class="badge bg-dark align-self-start mb-2" th:text="${exp.categoria}">Categoría</span>
+                    <h5 class="card-title fw-bold" th:text="${exp.nombre}">Título</h5>
+                    <p class="card-text text-muted small flex-grow-1" th:text="${#strings.abbreviate(exp.descripcion, 120)}">Descripción</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                        <span class="fw-bold fs-5 text-dark">$<span th:text="${exp.precio}">0.00</span></span>
+                        <div class="d-flex gap-2">
+                            <a th:href="@{'/exposiciones/' + ${exp.id}}" class="btn btn-outline-dark btn-sm">Detalle</a>
+                            <a sec:authorize="hasRole('CLIENTE')" th:href="@{'/cliente/comprar/' + ${exp.id}}" class="btn btn-warning btn-sm fw-semibold">Comprar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

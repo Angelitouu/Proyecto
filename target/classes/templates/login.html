@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Iniciar Sesión')}"></head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/componentes :: alertas}"></div>
+
+<main class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0 p-4">
+                <h1 class="h4 fw-bold text-center mb-4">Acceso al Portal del Louvre</h1>
+
+                <div th:if="${param.error}" class="alert alert-danger small">
+                    Credenciales incorrectas, cuenta bloqueada o pendiente de aprobación por el administrador.
+                </div>
+                <div th:if="${param.bloqueado}" class="alert alert-warning small">
+                    Tu sesión fue cerrada porque tu cuenta fue bloqueada o modificada.
+                </div>
+                <div th:if="${param.salir}" class="alert alert-info small">
+                    Has cerrado sesión correctamente.
+                </div>
+
+                <form th:action="@{/login}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Correo electrónico</label>
+                        <input type="email" name="correo" class="form-control" required autofocus placeholder="usuario@dominio.com">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Contraseña</label>
+                        <input type="password" name="password" class="form-control" required minlength="8">
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100 fw-semibold">Ingresar</button>
+                </form>
+
+                <div class="text-center mt-3 small">
+                    ¿Aún no tienes cuenta de visitante? <a th:href="@{/registro}">Regístrate aquí</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

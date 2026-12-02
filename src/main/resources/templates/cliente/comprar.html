@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Comprar Entradas')}"></head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/componentes :: alertas}"></div>
+
+<main class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card shadow-sm border-0 p-4">
+                <h1 class="h4 fw-bold mb-3">Reserva y Compra de Entradas</h1>
+                <div class="d-flex gap-3 align-items-center bg-light p-3 rounded mb-4">
+                    <img th:src="@{'/images/' + ${exposicion.imagen} + '.webp'}" alt="" class="rounded" style="width: 90px; height: 90px; object-fit: cover;">
+                    <div>
+                        <span class="badge bg-dark mb-1" th:text="${exposicion.categoria}">Categoría</span>
+                        <h2 class="h5 fw-bold mb-1" th:text="${exposicion.nombre}">Nombre</h2>
+                        <p class="mb-0 text-muted small">Fecha: <span th:text="${exposicion.fecha}">Fecha</span> • Precio unitario: <strong>$<span th:text="${exposicion.precio}">0.00</span></strong></p>
+                    </div>
+                </div>
+
+                <form th:action="@{'/cliente/comprar/' + ${exposicion.id}}" th:object="${cantidadForm}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Cantidad de entradas (1 a 20)</label>
+                        <input type="number" th:field="*{cantidad}" class="form-control" min="1" max="20" required>
+                        <div class="text-danger small" th:errors="*{cantidad}"></div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a th:href="@{/cliente}" class="btn btn-outline-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-warning fw-semibold">Confirmar Compra</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

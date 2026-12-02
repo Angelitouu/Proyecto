@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Formulario Exposición')}"></head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card shadow-sm border-0 p-4">
+                <h1 class="h4 fw-bold mb-4" th:text="${formExposicion.id == null ? 'Nueva Exposición' : 'Editar Exposición'}">Exposición</h1>
+
+                <form th:action="@{/empleado/exposiciones/guardar}" th:object="${formExposicion}" method="post">
+                    <input type="hidden" th:field="*{id}">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nombre de la exposición</label>
+                        <input type="text" th:field="*{nombre}" class="form-control" required maxlength="120">
+                        <div class="text-danger small" th:errors="*{nombre}"></div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Categoría / Sala</label>
+                            <input type="text" th:field="*{categoria}" class="form-control" required maxlength="60" placeholder="Ej: Pintura del Renacimiento">
+                            <div class="text-danger small" th:errors="*{categoria}"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Fecha</label>
+                            <input type="date" th:field="*{fecha}" class="form-control" required>
+                            <div class="text-danger small" th:errors="*{fecha}"></div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Imagen asignada</label>
+                            <select th:field="*{imagen}" class="form-select" required>
+                                <option value="gioconda">La Gioconda (gioconda)</option>
+                                <option value="victoria">Victoria de Samotracia (victoria)</option>
+                                <option value="esfinge">Gran Esfinge de Tanis (esfinge)</option>
+                                <option value="noche">La Noche Estrellada (noche)</option>
+                            </select>
+                            <div class="text-danger small" th:errors="*{imagen}"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Precio de entrada ($)</label>
+                            <input type="number" step="0.01" min="0" th:field="*{precio}" class="form-control" required>
+                            <div class="text-danger small" th:errors="*{precio}"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Descripción curatorial</label>
+                        <textarea th:field="*{descripcion}" class="form-control" rows="4" required maxlength="2500"></textarea>
+                        <div class="text-danger small" th:errors="*{descripcion}"></div>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input type="checkbox" th:field="*{disponible}" class="form-check-input" id="dispCheck">
+                        <label class="form-check-label" for="dispCheck">Disponible para compra del público</label>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a th:href="@{/empleado/exposiciones}" class="btn btn-outline-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-warning fw-semibold">Guardar Exposición</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

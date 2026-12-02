@@ -1,0 +1,299 @@
+/* Colores generales y navegación */
+body {
+  background-color: #f5f0e8;
+  color: #343434;
+  font-family: Arial, sans-serif;
+}
+
+.cabecera, header.cabecera, .navbar, .pie, footer.pie {
+  background-color: #722f37 !important;
+  color: #ffffff !important;
+}
+
+footer.pie + footer.pie {
+  display: none !important;
+}
+
+.cabecera .nav-link,
+.navbar .nav-link,
+.navbar-brand,
+.marca,
+.pie a {
+  color: #ffffff !important;
+}
+
+.marca:hover,
+.cabecera .nav-link:hover,
+.navbar .nav-link:hover,
+.pie a:hover {
+  color: #ffffff !important;
+  text-decoration: underline;
+}
+
+.marca {
+  font-size: 1rem;
+  max-width: calc(100% - 4.5rem);
+  white-space: normal;
+}
+
+.cabecera .btn-outline-light,
+.navbar .btn-outline-light {
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+  background-color: transparent !important;
+}
+
+.cabecera .btn-outline-light:hover,
+.navbar .btn-outline-light:hover {
+  background-color: #ffffff !important;
+  color: #722f37 !important;
+}
+
+.pie {
+  padding: 1.25rem 0;
+}
+
+.pie nav a {
+  display: block;
+  margin-bottom: .4rem;
+}
+
+.pie-nota {
+  margin-top: 1rem;
+}
+
+.panel-nav {
+  border-bottom: 1px solid #b4a493;
+  margin-bottom: 1.5rem;
+  padding-bottom: .75rem;
+}
+
+.panel-nav a {
+  display: inline-block;
+  padding: .45rem .35rem;
+}
+
+a {
+  color: #722f37;
+}
+
+a:hover {
+  color: #57242b;
+}
+
+:focus-visible, .btn:focus-visible, .navbar-toggler:focus-visible {
+  outline: 3px solid #722f37;
+  outline-offset: 3px;
+}
+
+.cabecera :focus-visible, .pie :focus-visible {
+  outline-color: white;
+}
+
+.salto {
+  background-color: white;
+  padding: .5rem;
+}
+
+/* Botones personalizados y paleta Louvre */
+.btn-vino {
+  background-color: #722f37;
+  border-color: #722f37;
+  color: white;
+}
+
+.btn-vino:hover, .btn-vino:focus-visible, .btn-vino:active {
+  background-color: #57242b;
+  border-color: #57242b;
+  color: white;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: #534841;
+  --bs-btn-border-color: #534841;
+}
+
+.hero .btn-outline-light {
+  color: #722f37 !important;
+  border-color: #722f37 !important;
+  background-color: transparent !important;
+}
+
+.hero .btn-outline-light:hover {
+  background-color: #722f37 !important;
+  color: #ffffff !important;
+}
+
+.btn-warning {
+  background-color: #d4af37;
+  border-color: #d4af37;
+  color: #1f1a14;
+}
+
+.btn-warning:hover, .btn-warning:focus-visible, .btn-warning:active {
+  background-color: #bfa030;
+  border-color: #bfa030;
+  color: #1f1a14;
+}
+
+.btn-dark, .table-dark th {
+  background-color: #722f37 !important;
+  border-color: #722f37 !important;
+  color: #ffffff !important;
+}
+
+.btn-dark:hover {
+  background-color: #57242b !important;
+  border-color: #57242b !important;
+}
+
+/* Portada, secciones e imágenes */
+.seccion {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.seccion-blanca {
+  background-color: #fff;
+}
+
+.subseccion {
+  margin-top: 2rem;
+}
+
+.hero {
+  background-color: #f5f0e8;
+  border-bottom: 3px solid #d4af37;
+}
+
+.hero-imagen, .detalle-imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .25rem;
+}
+
+.hero figcaption {
+  margin-top: .35rem;
+}
+
+.ceja {
+  font-weight: bold;
+  margin-bottom: .5rem;
+}
+
+.encabezado-seccion, .acciones, .paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+
+.encabezado-seccion {
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.paginacion {
+  margin-top: 1rem;
+}
+
+.visita-grid, .detalle-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card {
+  border-color: #d8cdc0;
+}
+
+.card-img-top {
+  height: 16rem;
+  object-fit: contain;
+  background-color: #f5f0e8;
+}
+
+/* Formularios, tablas y resúmenes */
+.formulario {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1.25rem;
+  background-color: #fff;
+  border: 1px solid #c6b8ac;
+  border-radius: .35rem;
+}
+
+.form-grid > div {
+  margin-bottom: 1rem;
+}
+
+.form-control, .form-select, .form-check-input {
+  border-color: #817269;
+}
+
+.filtros, .filtros-fechas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  align-items: end;
+}
+
+.filtros {
+  margin: 1rem 0;
+}
+
+.filtros > div, .filtros-fechas > div {
+  flex: 1 1 11rem;
+}
+
+.filtros > .filtros-fechas {
+  flex-basis: 23rem;
+}
+
+.table thead th, .empty, .indicadores > div {
+  background-color: #fff;
+}
+
+.empty, .indicadores > div {
+  padding: .75rem;
+  border: 1px solid #c6b8ac;
+}
+
+.indicadores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.indicadores > div {
+  flex: 1 1 10rem;
+}
+
+.indicadores strong {
+  display: block;
+  font-size: 1.5rem;
+}
+
+.ficha dd {
+  overflow-wrap: anywhere;
+}
+
+.avisos {
+  padding-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .visita-grid, .detalle-grid {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .visita-grid > *, .detalle-grid > * {
+    flex: 1;
+    min-width: 0;
+  }
+  .detalle-imagen {
+    width: 50%;
+  }
+}
+

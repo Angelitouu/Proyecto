@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Historial de Compras')}"></head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/componentes :: alertas}"></div>
+
+<main class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold mb-0">Mis Compras Realizadas</h1>
+        <a th:href="@{/cliente}" class="btn btn-warning btn-sm fw-semibold">Nueva Compra</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(compras)}" class="alert alert-info">
+        Aún no has realizado compras de entradas en el portal.
+    </div>
+
+    <div class="card shadow-sm border-0 mb-3" th:each="item : ${compras}">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <span class="text-muted small">Referencia:</span>
+                <strong class="font-monospace" th:text="${item.compra.referencia}">UUID</strong>
+            </div>
+            <div class="text-muted small" th:text="${#temporals.format(item.compra.fecha.atZoneSameInstant(T(java.time.ZoneId).of('America/Guayaquil')), 'dd/MM/yyyy HH:mm')}">Fecha</div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-sm mb-2">
+                    <thead>
+                        <tr>
+                            <th>Exposición</th>
+                            <th class="text-center">Cantidad</th>
+                            <th class="text-end">Precio Unitario</th>
+                            <th class="text-end">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="det : ${item.detalles}">
+                            <td th:text="${det.titulo}">Título</td>
+                            <td class="text-center" th:text="${det.cantidad}">1</td>
+                            <td class="text-end">$<span th:text="${det.precioUnitario}">0.00</span></td>
+                            <td class="text-end fw-semibold">$<span th:text="${det.precioUnitario * det.cantidad}">0.00</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="text-end fw-bold fs-5">Total Pagado: $<span th:text="${item.compra.total}">0.00</span></div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

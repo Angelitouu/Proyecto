@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Panel de Administración')}"></head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/componentes :: alertas}"></div>
+
+<main class="container my-5">
+    <h1 class="h3 fw-bold mb-4">Panel de Control — Administrador</h1>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h2 class="h5 fw-bold">Usuarios Registrados</h2>
+                <p class="display-6 fw-bold my-2" th:text="${#lists.size(usuarios)}">0</p>
+                <p class="text-muted small">Gestión de roles, creación y bloqueo lógico de cuentas.</p>
+                <a th:href="@{/admin/usuarios}" class="btn btn-dark mt-auto align-self-start">Gestionar Usuarios</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h2 class="h5 fw-bold">Solicitudes de Acceso</h2>
+                <p class="display-6 fw-bold my-2" th:text="${#lists.size(aprobaciones)}">0</p>
+                <p class="text-muted small">Aprobación o rechazo de nuevos clientes registrados.</p>
+                <a th:href="@{/admin/aprobaciones}" class="btn btn-warning fw-semibold mt-auto align-self-start">Revisar Solicitudes</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h2 class="h5 fw-bold">Bitácora de Auditoría</h2>
+                <p class="display-6 fw-bold my-2" th:text="${#lists.size(eventos)}">0</p>
+                <p class="text-muted small">Últimos eventos registrados con fecha, usuario e IP.</p>
+                <a th:href="@{/admin/bitacora}" class="btn btn-outline-dark mt-auto align-self-start">Ver Bitácora</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Formulario Usuario')}"></head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/componentes :: alertas}"></div>
+
+<main class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-4">
+                <h1 class="h4 fw-bold mb-4" th:text="${formUsuario.id == null ? 'Crear Usuario' : 'Editar Usuario'}">Usuario</h1>
+
+                <form th:action="@{/admin/usuarios/guardar}" th:object="${formUsuario}" method="post">
+                    <input type="hidden" th:field="*{id}">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nombre completo</label>
+                        <input type="text" th:field="*{nombre}" class="form-control" required maxlength="120">
+                        <div class="text-danger small" th:errors="*{nombre}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Correo electrónico</label>
+                        <input type="email" th:field="*{correo}" class="form-control" required>
+                        <div class="text-danger small" th:errors="*{correo}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Rol</label>
+                        <select th:field="*{rol}" class="form-select" required>
+                            <option th:each="r : ${roles}" th:value="${r}" th:text="${r}">ROL</option>
+                        </select>
+                        <div class="text-danger small" th:errors="*{rol}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            Contraseña <span class="text-muted small" th:if="${formUsuario.id != null}">(dejar vacío para mantener la actual)</span>
+                        </label>
+                        <input type="password" th:field="*{password}" class="form-control" minlength="8"
+                               th:required="${formUsuario.id == null}">
+                        <div class="text-danger small" th:errors="*{password}"></div>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input type="checkbox" th:field="*{bloqueado}" class="form-check-input" id="bloqCheck">
+                        <label class="form-check-label" for="bloqCheck">Cuenta bloqueada</label>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a th:href="@{/admin/usuarios}" class="btn btn-outline-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-warning fw-semibold">Guardar Usuario</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

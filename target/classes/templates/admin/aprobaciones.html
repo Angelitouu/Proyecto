@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Aprobación de Clientes')}"></head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/componentes :: alertas}"></div>
+
+<main class="container my-5">
+    <h1 class="h3 fw-bold mb-4">Aprobación de Nuevos Clientes</h1>
+
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Solicitante</th>
+                        <th>Correo</th>
+                        <th>Fecha Solicitud</th>
+                        <th>Estado</th>
+                        <th class="text-end">Decisión</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="ap : ${aprobaciones}">
+                        <td class="fw-semibold" th:text="${ap.usuario.nombre}">Nombre</td>
+                        <td th:text="${ap.usuario.correo}">correo@dominio.com</td>
+                        <td th:text="${#temporals.format(ap.solicitado.atZoneSameInstant(T(java.time.ZoneId).of('America/Guayaquil')), 'dd/MM/yyyy HH:mm')}">Fecha</td>
+                        <td>
+                            <span th:if="${ap.estado.name() == 'PENDIENTE'}" class="badge bg-warning text-dark">PENDIENTE</span>
+                            <span th:if="${ap.estado.name() == 'APROBADO'}" class="badge bg-success">APROBADO</span>
+                            <span th:if="${ap.estado.name() == 'RECHAZADO'}" class="badge bg-danger">RECHAZADO</span>
+                        </td>
+                        <td class="text-end">
+                            <form th:action="@{'/admin/aprobaciones/' + ${ap.id} + '/aprobar'}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-success btn-sm">Aprobar</button>
+                            </form>
+                            <form th:action="@{'/admin/aprobaciones/' + ${ap.id} + '/rechazar'}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Rechazar</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

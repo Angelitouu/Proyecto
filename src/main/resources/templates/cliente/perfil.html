@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mi Perfil')}"></head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/componentes :: alertas}"></div>
+
+<main class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-4">
+                <h1 class="h4 fw-bold mb-4">Información de la Cuenta</h1>
+                <ul class="list-group list-group-flush mb-4">
+                    <li class="list-group-item"><strong>Nombre:</strong> <span th:text="${usuario.nombre}">Nombre</span></li>
+                    <li class="list-group-item"><strong>Correo:</strong> <span th:text="${usuario.correo}">Correo</span></li>
+                    <li class="list-group-item"><strong>Rol:</strong> <span class="badge bg-dark" th:text="${usuario.rol.codigo}">CLIENTE</span></li>
+                    <li class="list-group-item"><strong>Fecha de registro:</strong> <span th:text="${#temporals.format(usuario.creado.atZoneSameInstant(T(java.time.ZoneId).of('America/Guayaquil')), 'dd/MM/yyyy HH:mm')}">Fecha</span></li>
+                </ul>
+                <a th:href="@{/cliente/password}" class="btn btn-dark">Cambiar Contraseña</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

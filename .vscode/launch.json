@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-MuseoLouvreApplication<museo-louvre>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.museo.louvre.MuseoLouvreApplication",
+            "projectName": "museo-louvre",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
